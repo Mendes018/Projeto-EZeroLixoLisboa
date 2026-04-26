@@ -1,0 +1,106 @@
+{% extends 'appEcopontosLisboa/base.html' %}
+
+{% block title %}O que são REEE? - EcoPontos Lisboa{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12 text-center mt-4 mb-4">
+        <h1 class="display-5 fw-bold text-success"><i class="bi bi-info-circle-fill"></i> O que é Lixo Eletrónico?</h1>
+        <p class="lead text-muted">Aprenda a identificar os Resíduos de Equipamentos Elétricos e Eletrónicos (REEE).</p>
+    </div>
+</div>
+
+<!-- Definição Simples -->
+<div class="row mb-5 justify-content-center">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-sm bg-light">
+            <div class="card-body p-4 p-md-5 text-center">
+                <i class="bi bi-plug text-primary mb-3" style="font-size: 3rem;"></i>
+                <h2 class="text-success mb-3">Definição Simples</h2>
+                <p class="fs-5 text-dark">
+                    Lixo eletrónico, ou <strong>REEE</strong> (Resíduos de Equipamentos Elétricos e Eletrónicos), é qualquer equipamento descartado que dependia de correntes elétricas ou campos eletromagnéticos para funcionar corretamente, bem como os equipamentos para a geração, transferência e medição dessas correntes.
+                </p>
+                <p class="fs-5 text-muted mb-0">Em resumo: se tem uma ficha, um cabo ou funciona a pilhas/baterias, é provável que seja um REEE!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exemplos de Itens Comuns -->
+<div class="row mb-5">
+    <div class="col-12 text-center mb-4">
+        <h3 class="text-success">Itens Comuns no nosso Dia a Dia</h3>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+            <div class="card-body">
+                <i class="bi bi-phone display-4 text-info mb-3"></i>
+                <h5 class="card-title">Telemóveis e Tablets</h5>
+                <p class="text-muted small">Aparelhos móveis muitas vezes trocados frequentemente.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+            <div class="card-body">
+                <i class="bi bi-laptop display-4 text-primary mb-3"></i>
+                <h5 class="card-title">Equipamentos Informáticos</h5>
+                <p class="text-muted small">Computadores, teclados, ratos, impressoras e monitores.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+            <div class="card-body">
+                <i class="bi bi-tv display-4 text-warning mb-3"></i>
+                <h5 class="card-title">Eletrodomésticos</h5>
+                <p class="text-muted small">Micro-ondas, secadores, frigoríficos e máquinas de lavar.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+            <div class="card-body">
+                <i class="bi bi-battery display-4 text-success mb-3"></i>
+                <h5 class="card-title">Pilhas e Baterias</h5>
+                <p class="text-muted small">Fontes de energia portáteis, altamente poluentes se mal descartadas.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Por que isso importa -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm bg-success text-white">
+            <div class="card-body p-4 p-md-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="mb-3"><i class="bi bi-exclamation-octagon-fill"></i> Por que isso importa?</h2>
+                        <p class="fs-5">
+                            O lixo eletrónico é a categoria de resíduos com o crescimento mais rápido no mundo. Quando colocado no lixo comum, os <strong>metais pesados</strong> (como chumbo e mercúrio) infiltram-se no solo e na água, causando danos severos aos ecossistemas e à saúde pública.
+                        </p>
+                        <p class="fs-5 mb-0">
+                            Por outro lado, o e-waste é uma "mina urbana". Ele contém materiais preciosos e críticos como ouro, prata, cobre e platina. Ao entregar estes equipamentos num <strong>Ponto de Recolha</strong>, garantimos a recuperação destes recursos valiosos e promovemos a Economia Circular!
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                        <i class="bi bi-recycle display-1 text-light opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-hover-effect {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover-effect:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
+{% endblock %}

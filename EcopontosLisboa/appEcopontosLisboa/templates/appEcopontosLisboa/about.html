@@ -1,0 +1,116 @@
+{% extends 'appEcopontosLisboa/base.html' %}
+
+{% block title %}Sobre o Projeto - EcoPontos Lisboa{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12 text-center mt-4 mb-4">
+        <h1 class="display-5 fw-bold text-success"><i class="bi bi-info-square"></i> Sobre o Projeto</h1>
+        <p class="lead text-muted">Saiba mais sobre a nossa missão "E-Lixo Zero Lisboa".</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm bg-light">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="text-success mb-4"><i class="bi bi-mortarboard-fill"></i> O Contexto</h2>
+                <p class="fs-5 text-dark">
+                    O ano letivo de 2025/2026 tem como tema anual da nossa Escola: <strong>“Liberdade, Saúde e Segurança na Era Digital”</strong>. Neste contexto, destacamos um problema ambiental grave: Portugal é um dos países da União Europeia com maiores desafios na recolha de equipamentos eletrónicos.
+                </p>
+                <p class="fs-5 text-dark">
+                    Para incentivar a participação da população da cidade de Lisboa, nós, alunos do 12º ano do curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos (GPSI) da <strong>Escola Profissional Bento de Jesus Caraça (EPBJC)</strong>, desenvolvemos este projeto interdisciplinar.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm bg-success text-white">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="mb-4"><i class="bi bi-bullseye"></i> A Nossa Missão</h2>
+                <p class="fs-5">
+                    O <strong>E-Lixo Zero Lisboa</strong> é uma solução digital e interativa criada para consciencializar a população sobre a importância da reciclagem correta do lixo eletrónico.
+                </p>
+                <p class="fs-5">
+                    Queremos incentivar o uso dos pontos de recolha em Lisboa, fornecendo informações claras, locais acessíveis num mapa interativo, e dados educativos que mostram que todos podemos fazer a diferença pelo nosso planeta!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5 justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h3 class="text-success mb-4 text-center"><i class="bi bi-envelope-paper"></i> Contacte-nos</h3>
+                <p class="text-center text-muted mb-4">Tem alguma dúvida ou sugestão? Envie-nos uma mensagem!</p>
+                
+                {% if user.is_authenticated %}
+                    <div id="contactAlert" class="alert d-none" role="alert"></div>
+                    <form id="contactForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="email" class="form-label text-success fw-bold">O seu E-mail</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="mensagem" class="form-label text-success fw-bold">Mensagem</label>
+                            <textarea class="form-control" id="mensagem" name="mensagem" rows="5" placeholder="Escreva aqui a sua dúvida ou sugestão..." required></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-success px-5"><i class="bi bi-send"></i> Enviar</button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="text-center p-4 bg-light rounded border border-warning">
+                        <i class="bi bi-lock-fill text-warning display-4 mb-3"></i>
+                        <h5 class="text-dark">Acesso Restrito</h5>
+                        <p class="text-muted">Apenas utilizadores autenticados podem enviar mensagens de contacto.</p>
+                        <button class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="bi bi-box-arrow-in-right"></i> Fazer Login
+                        </button>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const alertBox = document.getElementById('contactAlert');
+        
+        fetch("{% url 'process_contact' %}", {
+            method: 'POST',
+            body: formData,
+            headers: {'X-Requested-With': 'XMLHttpRequest'}
+        })
+        .then(response => response.json())
+        .then(data => {
+            alertBox.classList.remove('d-none', 'alert-success', 'alert-danger');
+            if(data.success) {
+                alertBox.classList.add('alert-success');
+                alertBox.innerHTML = '<i class="bi bi-check-circle"></i> Mensagem enviada com sucesso! Obrigado pelo seu contacto.';
+                this.reset();
+                // Repor o email logado caso tenha sido limpo pelo reset
+                document.getElementById('email').value = "{{ user.email }}";
+            } else {
+                alertBox.classList.add('alert-danger');
+                alertBox.innerHTML = '<i class="bi bi-exclamation-triangle"></i> ' + data.errors;
+            }
+        })
+        .catch(error => {
+            alertBox.classList.remove('d-none', 'alert-success');
+            alertBox.classList.add('alert-danger');
+            alertBox.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Erro de comunicação com o servidor.';
+        });
+    });
+</script>
+{% endblock %}

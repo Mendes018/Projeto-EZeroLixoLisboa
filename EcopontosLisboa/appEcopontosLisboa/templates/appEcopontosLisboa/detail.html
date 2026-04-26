@@ -1,0 +1,65 @@
+{% extends "appEcopontosLisboa/base.html" %}
+{% block title %}{{ point.description }} — EcoPontos Lisboa{% endblock %}
+{% block extra_css %}
+<style>
+    #map-detail {
+        height: 400px;
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary mb-3">← Voltar ao mapa</a>
+            
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h1 class="text-success mb-4">{{ point.description }}</h1>
+                    
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><strong>Morada:</strong> {{ point.address }}</li>
+                        <li class="list-group-item"><strong>Localidade:</strong> {{ point.locality }}</li>
+                        <li class="list-group-item"><strong>Código Postal:</strong> {{ point.postal_code }}</li>
+                        <li class="list-group-item"><strong>Tipo de Resíduos:</strong> {{ point.waste_category }}</li>
+                        <li class="list-group-item"><strong>Ativo:</strong> 
+                            {% if point.is_active %}
+                                <span class="badge bg-success">Sim</span>
+                            {% else %}
+                                <span class="badge bg-danger">Não</span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                    <div id="map-detail"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block extra_js %}
+    <script>
+        window.onload = function () {
+            // Cria um mini mapa centrado nas coordenadas deste ponto
+            var map = L.map('map-detail').setView(
+                [{{ point.latitude|stringformat:"f" }}, {{ point.longitude|stringformat:"f" }}],
+                15
+            );
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+        // Marcador único neste ponto
+        L.marker([{{ point.latitude|stringformat:"f" }}, {{ point.longitude|stringformat:"f" }}])
+            .addTo(map)
+            .bindPopup("<strong>{{ point.description|escapejs }}</strong>")
+            .openPopup();
+        };
+    </script>
+{% endblock %}
+
+
+</html>

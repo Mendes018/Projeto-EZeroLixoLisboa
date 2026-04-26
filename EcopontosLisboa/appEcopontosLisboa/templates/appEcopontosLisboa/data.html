@@ -1,0 +1,108 @@
+{% extends 'appEcopontosLisboa/base.html' %}
+
+{% block title %}Dados & Estatísticas - EcoPontos Lisboa{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12 text-center mt-4 mb-4">
+        <h1 class="display-5 fw-bold text-success"><i class="bi bi-bar-chart-line"></i> Dados & Estatísticas</h1>
+        <p class="lead text-muted">Compreenda o impacto do lixo eletrónico e a importância da reciclagem.</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm border-0 bg-white">
+            <div class="card-body">
+                <h3 class="card-title text-danger"><i class="bi bi-exclamation-triangle"></i> Danos Ambientais</h3>
+                <p class="card-text">O descarte incorreto de Resíduos de Equipamentos Elétricos e Eletrónicos (REEE) tem consequências graves:</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item border-0 px-0"><i class="bi bi-x-circle text-danger me-2"></i><strong>Contaminação:</strong> Fugas de metais pesados como chumbo, mercúrio e cádmio para o solo e lençóis freáticos.</li>
+                    <li class="list-group-item border-0 px-0"><i class="bi bi-x-circle text-danger me-2"></i><strong>Saúde Pública:</strong> A exposição a estas substâncias tóxicas pode causar danos neurológicos e problemas respiratórios.</li>
+                    <li class="list-group-item border-0 px-0"><i class="bi bi-x-circle text-danger me-2"></i><strong>Poluição do Ar:</strong> A queima inadequada de e-waste liberta gases tóxicos na atmosfera.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm border-0 bg-success text-white">
+            <div class="card-body">
+                <h3 class="card-title"><i class="bi bi-recycle"></i> Benefícios da Reciclagem</h3>
+                <p class="card-text">A reciclagem correta promove a sustentabilidade e protege o nosso futuro:</p>
+                <ul class="list-group list-group-flush bg-transparent">
+                    <li class="list-group-item border-0 px-0 bg-transparent text-white"><i class="bi bi-check-circle text-light me-2"></i><strong>Economia Circular:</strong> Reutilização de materiais valiosos como ouro, cobre e prata, reduzindo a extração mineira.</li>
+                    <li class="list-group-item border-0 px-0 bg-transparent text-white"><i class="bi bi-check-circle text-light me-2"></i><strong>Poupança de Energia:</strong> A reciclagem consome significativamente menos energia do que a produção de materiais virgens.</li>
+                    <li class="list-group-item border-0 px-0 bg-transparent text-white"><i class="bi bi-check-circle text-light me-2"></i><strong>Proteção Ambiental:</strong> Redução drástica da quantidade de resíduos tóxicos depositados em aterros.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="mb-4 text-success border-bottom pb-2">O Panorama do E-Waste</h2>
+    </div>
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-globe display-4 text-primary mb-3"></i>
+                <h4>No Mundo</h4>
+                <p class="text-muted">A cada ano, geram-se mais de <strong>50 milhões de toneladas</strong> de lixo eletrónico globalmente, mas apenas cerca de 20% é formalmente reciclado.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-flag display-4 text-warning mb-3"></i>
+                <h4>Em Portugal</h4>
+                <p class="text-muted">Portugal é um dos países da UE com desafios na recolha. Em 2017, foram recolhidas cerca de <strong>63 mil toneladas</strong> de REEE, mas ainda há muito a melhorar para atingir as metas europeias.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="bi bi-graph-up display-4 text-success mb-3"></i>
+                <h4>Metas Futuras</h4>
+                <p class="text-muted">A União Europeia estabeleceu metas rigorosas para aumentar a taxa de recolha e incentivar a transição para uma economia cada vez mais circular.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm bg-light">
+            <div class="card-body p-4">
+                <h3 class="text-success mb-4"><i class="bi bi-link-45deg"></i> Fontes Oficiais & Saber Mais</h3>
+                <div class="list-group list-group-flush">
+                    <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics_-_electrical_and_electronic_equipment" target="_blank" class="list-group-item list-group-item-action bg-transparent d-flex align-items-center">
+                        <i class="bi bi-arrow-up-right-square text-primary me-3 fs-4"></i>
+                        <div>
+                            <h5 class="mb-1">Eurostat</h5>
+                            <small class="text-muted">Estatísticas da UE sobre resíduos elétricos e eletrónicos.</small>
+                        </div>
+                    </a>
+                    <a href="https://apambiente.pt/" target="_blank" class="list-group-item list-group-item-action bg-transparent d-flex align-items-center">
+                        <i class="bi bi-arrow-up-right-square text-primary me-3 fs-4"></i>
+                        <div>
+                            <h5 class="mb-1">Agência Portuguesa do Ambiente (APA)</h5>
+                            <small class="text-muted">Informações oficiais e políticas ambientais em Portugal.</small>
+                        </div>
+                    </a>
+                    <a href="https://electrao.pt/" target="_blank" class="list-group-item list-group-item-action bg-transparent d-flex align-items-center">
+                        <i class="bi bi-arrow-up-right-square text-primary me-3 fs-4"></i>
+                        <div>
+                            <h5 class="mb-1">Electrão</h5>
+                            <small class="text-muted">Rede de recolha de equipamentos elétricos, pilhas e baterias em Portugal.</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

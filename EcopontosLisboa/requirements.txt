@@ -1,0 +1,12 @@
+asgiref @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_asgiref_1770273198/work
+Django @ file:///home/conda/feedstock_root/build_artifacts/django_1775578270012/work
+django-leaflet==0.33.0
+GDAL==3.12.3
+mysqlclient==2.2.8
+numpy @ file:///D:/bld/bld/rattler-build_numpy_1773839147/work/dist/numpy-2.4.3-cp313-cp313-win_amd64.whl#sha256=48dc074ad49238120929ed3c5b74ae27a86fc1d2ccc4a01c73736e7584c18c43
+packaging==26.0
+pyshp==3.0.3
+setuptools==82.0.1
+sqlparse @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_sqlparse_1766143791/work
+typing_extensions @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_typing_extensions_1756220668/work
+wheel==0.46.3
